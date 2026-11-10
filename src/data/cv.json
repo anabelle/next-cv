@@ -1,0 +1,206 @@
+{
+  "profile": {
+    "name": "Anabelle Handdoek",
+    "title": "Software Architect",
+    "specialization": "Front-End Platforms & Agentic Engineering",
+    "location": "Bogotá, Colombia",
+    "email": "ana@8manos.com",
+    "website": "https://cv.heyanabelle.com",
+    "github": "https://github.com/anabelle",
+    "linkedin": "https://www.linkedin.com/in/heyanabelle/",
+    "pdfPath": "/anabelle-handdoek-resume.pdf",
+    "summary": "Software architect with 20 years of web engineering experience, specializing in front-end architecture, accessibility, and secure delivery. At Razorfish, I define standards across delivery teams and guide how those teams use AI. Previously, I founded and led 8manos for twelve years, delivering platforms for cultural institutions, journalism organizations, and public-sector clients.",
+    "currentFocus": "I build workflows where coding agents carry out bounded tasks and people review the results. My work combines hands-on engineering, technical direction, and knowledge sharing.",
+    "languages": ["Spanish (Native)", "English (C1)", "French (A2)"]
+  },
+  "skills": [
+    {
+      "label": "Web engineering",
+      "items": [
+        "TypeScript",
+        "JavaScript",
+        "React",
+        "Next.js",
+        "Vue",
+        "Node.js",
+        "REST",
+        "GraphQL"
+      ]
+    },
+    {
+      "label": "Quality & delivery",
+      "items": [
+        "Accessibility (WCAG/ARIA)",
+        "Performance",
+        "Automated testing",
+        "CI",
+        "OWASP"
+      ]
+    },
+    {
+      "label": "Agentic engineering",
+      "items": [
+        "Agent orchestration",
+        "Bounded delegation",
+        "Human review",
+        "Persistent context",
+        "Pi agent-core"
+      ]
+    },
+    {
+      "label": "Interactive systems",
+      "items": ["D3.js", "Three.js", "WebGL", "Socket.IO", "Nostr"]
+    }
+  ],
+  "experience": [
+    {
+      "id": "razorfish-architect",
+      "company": "Publicis Groupe · Razorfish",
+      "role": "Experience Technology Architect",
+      "period": "Jul 2025 – Present",
+      "note": "Front-end architecture, delivery standards, and AI-assisted engineering.",
+      "bullets": [
+        "Define architecture standards used across multiple delivery teams.",
+        "Guide AI tooling and workflows in the teams I work with; lead knowledge-sharing groups and interview group leaders to share their experience.",
+        "Apply coding-agent orchestration to client delivery, combining unit tests and Cypress end-to-end checks with internal manual accessibility review."
+      ]
+    },
+    {
+      "id": "razorfish-senior-experience",
+      "company": "Publicis Groupe · Razorfish",
+      "role": "Senior Experience Technology Engineer",
+      "period": "Oct 2023 – Jul 2025",
+      "note": "Front-end technical leadership for a healthcare website redesign.",
+      "bullets": [
+        "Led front-end engineering for a major healthcare brand under strict accessibility, privacy, security, and performance requirements.",
+        "Worked with design, product, and backend teams to deliver the redesign and its integrations."
+      ]
+    },
+    {
+      "id": "razorfish-senior-frontend",
+      "company": "Publicis Groupe · Razorfish",
+      "role": "Senior Front-End Engineer",
+      "period": "Jun 2022 – Oct 2023",
+      "note": "React and TypeScript delivery for global brands.",
+      "bullets": [
+        "Built interfaces for global brands using React and TypeScript, including accessibility and conversion work on ecommerce flows."
+      ]
+    },
+    {
+      "id": "8manos",
+      "company": "8manos S.A.S",
+      "role": "Founder & Technical Director",
+      "period": "Sep 2010 – Jul 2022",
+      "note": "Founded and ran an independent software studio for twelve years.",
+      "bullets": [
+        "Delivered web platforms for Banco de la República, Ministerio de Cultura, and Federación Nacional de Cafeteros.",
+        "Built the Cerosetenta website for Universidad de los Andes; selected work spans journalism, cultural archives, and online exhibitions."
+      ]
+    },
+    {
+      "id": "la-gente-del-comun",
+      "company": "La Gente del Común",
+      "role": "Technical Lead · Contract",
+      "period": "Jun 2013 – Jun 2022",
+      "note": "Contract collaboration alongside running 8manos.",
+      "bullets": [
+        "Led full-stack development of Colombia's Peace Process Open Library, with additional API and D3.js visualization work for Universidad de los Andes and press-freedom organizations."
+      ]
+    },
+    {
+      "id": "la-capsula",
+      "company": "La Cápsula Ltda.",
+      "role": "Lead Web Developer",
+      "period": "Mar 2005 – Dec 2012",
+      "note": "Early web platforms and interactive experiences.",
+      "bullets": [
+        "Built a 24/7 streaming service and interactive websites for film studios and universities."
+      ]
+    }
+  ],
+  "selectedWork": [
+    {
+      "title": "Biblioteca Abierta del Proceso de Paz",
+      "href": "https://bapp.com.co",
+      "description": "An open archive of Colombia's peace process.",
+      "contribution": "Full-stack technical lead through La Gente del Común."
+    },
+    {
+      "title": "Cerosetenta",
+      "href": "https://cerosetenta.uniandes.edu.co",
+      "description": "Independent journalism at Universidad de los Andes.",
+      "contribution": "Built the publication's website through 8manos."
+    },
+    {
+      "title": "45SNA · Salón Nacional de Artistas",
+      "href": "https://45sna.com",
+      "description": "The national art salon's first online exhibition.",
+      "contribution": "Selected cultural platform work."
+    },
+    {
+      "title": "Consonante",
+      "href": "https://consonante.org",
+      "description": "Local journalism for Colombian towns without news coverage.",
+      "contribution": "Selected journalism platform work."
+    },
+    {
+      "title": "Volcánicas",
+      "href": "https://volcanicas.com",
+      "description": "Feminist investigative journalism in Latin America.",
+      "contribution": "Selected journalism platform work."
+    }
+  ],
+  "projects": [
+    {
+      "title": "Pixel Survivor",
+      "href": "https://pixel.xx.kg",
+      "repo": "https://github.com/anabelle/pixel",
+      "description": "An autonomous AI artist with a public Bitcoin Lightning canvas. One agent operates the project; an orchestrator delegates changes to coding workers.",
+      "decision": "Separate ongoing agent activity from bounded code changes, with explicit task context and review.",
+      "evidence": "Public canvas and source repository.",
+      "tags": ["Pi agent-core", "Agent orchestration", "Lightning", "Nostr"]
+    },
+    {
+      "title": "ACARS",
+      "href": "https://acars.pub",
+      "repo": "https://github.com/anabelle/acars.pub",
+      "description": "An open-source airline-management MMO on Nostr. Game state is computed from signed events rather than stored in a central game database.",
+      "decision": "Use fixed-point arithmetic to keep financial calculations deterministic across clients, and signed-event snapshots to recover state without replaying the full event history.",
+      "evidence": "Playable project and source repository.",
+      "tags": ["TypeScript", "React", "Nostr", "Deterministic state"]
+    }
+  ],
+  "experiments": [
+    {
+      "title": "TetrisTwist",
+      "href": "https://tetristwist.heyanabelle.com",
+      "repo": "https://github.com/anabelle/TetrisTwist3D",
+      "description": "3D Tetris with physics and touch controls.",
+      "tags": ["Three.js", "WebGL"]
+    },
+    {
+      "title": "Multiplayer Snake",
+      "href": "https://snake.heyanabelle.com",
+      "repo": "https://github.com/anabelle/p2p-snake",
+      "description": "Real-time multiplayer with leaderboards.",
+      "tags": ["Socket.IO", "Node.js"]
+    }
+  ],
+  "recognition": [
+    {
+      "title": "Cerosetenta · Lápiz de Acero 2015",
+      "detail": "Development partner through 8manos on Cerosetenta's award-winning website redesign, alongside design studio El Monocromo and the editorial team.",
+      "source": "https://cerosetenta.uniandes.edu.co/nos-ganamos-el-lapiz-de-acero/"
+    }
+  ],
+  "links": [
+    { "label": "GitHub", "href": "https://github.com/anabelle" },
+    { "label": "LinkedIn", "href": "https://www.linkedin.com/in/heyanabelle/" },
+    { "label": "X", "href": "https://x.com/heyanabelle" },
+    {
+      "label": "Nostr",
+      "href": "https://primal.net/p/nprofile1qqsdcmn9eaw7pfykhwr2uq3ps39nkj9a8k3xg0xahn35ucr4ftzmn9czsqwxy"
+    },
+    { "label": "8manos portfolio", "href": "https://8manos.com/trabajo/" }
+  ]
+}

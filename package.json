@@ -15,7 +15,9 @@
   "homepage": "https://github.com/colinhemphill/nextjs-resume-generator",
   "scripts": {
     "analyze": "ANALYZE=true next build",
-    "build": "next build",
+    "build": "npm run resume && next build",
+    "resume": "node scripts/generate-resume.cjs",
+    "test:cv": "node --test scripts/cv.test.cjs",
     "copy": "copyfiles --flat edit-me/config/**/*.{png,ico,json} public",
     "dev": "next dev",
     "format": "prettier --write 'src/**/*.{json,js,ts,tsx}'",
