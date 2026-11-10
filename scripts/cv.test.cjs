@@ -39,6 +39,13 @@ test('current-role claims respect confirmed scope and validation', () => {
   assert.match(text, /knowledge-sharing/);
   assert.match(text, /interview group leaders/);
   assert.match(text, /manual accessibility review/);
+  assert.match(text, /Promote front-end architecture/);
+  assert.match(text, /in-house knowledge sharing/);
+  assert.match(cv.profile.summary, /I promote front-end engineering practices/);
+  assert.doesNotMatch(
+    JSON.stringify(cv),
+    /define[^.]*standards|standards[^.]*across[^.]*teams|multiple delivery teams/i,
+  );
   assert.doesNotMatch(
     JSON.stringify(cv),
     /100%|global AI usage guidelines|120M\+|site used by millions/,
@@ -78,6 +85,9 @@ test('selected work and project evidence have valid HTTPS destinations', () => {
 test('web and PDF generator consume the same content source', () => {
   const web = fs.readFileSync(path.join(root, 'src/pages/index.tsx'), 'utf8');
   assert.match(web, /import cv from ['"]\.\.\/data\/cv\.json['"]/);
+  assert.match(web, /createHash\('sha256'\)/);
+  assert.equal((web.match(/href=\{pdfHref\}/g) || []).length, 3);
+  assert.doesNotMatch(web, /href=\{profile\.pdfPath\}/);
   const generator = fs.readFileSync(
     path.join(root, 'scripts/generate-resume.cjs'),
     'utf8',

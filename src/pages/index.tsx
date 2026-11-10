@@ -31,7 +31,18 @@ const Section = ({ id, index, title, intro, children }: SectionProps) => (
   </section>
 );
 
-const IndexPage = () => (
+type PageProps = { pdfHref: string };
+
+export const getStaticProps = async () => {
+  const { createHash } = await import('node:crypto');
+  const revision = createHash('sha256')
+    .update(JSON.stringify(cv))
+    .digest('hex')
+    .slice(0, 12);
+  return { props: { pdfHref: `${profile.pdfPath}?v=${revision}` } };
+};
+
+const IndexPage = ({ pdfHref }: PageProps) => (
   <>
     <Head>
       <title>
@@ -77,7 +88,7 @@ const IndexPage = () => (
             </li>
           ))}
         </ul>
-        <a className="topbar__resume" href={profile.pdfPath}>
+        <a className="topbar__resume" href={pdfHref}>
           CV <span aria-hidden="true">↓</span>
           <span className="sr-only"> (PDF, two pages)</span>
         </a>
@@ -98,7 +109,7 @@ const IndexPage = () => (
             <p className="lead">{profile.summary}</p>
             <p className="hero__focus">{profile.currentFocus}</p>
             <div className="hero__actions">
-              <a className="button" href={profile.pdfPath} download>
+              <a className="button" href={pdfHref} download>
                 Download CV{' '}
                 <span className="button__detail">PDF · 2 pages</span>
                 <span aria-hidden="true">↓</span>
@@ -335,7 +346,7 @@ const IndexPage = () => (
           </a>
           <ul className="links">
             <li>
-              <a href={profile.pdfPath} download>
+              <a href={pdfHref} download>
                 Download CV (PDF) <span aria-hidden="true">↓</span>
               </a>
             </li>

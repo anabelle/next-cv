@@ -9,7 +9,7 @@
     "github": "https://github.com/anabelle",
     "linkedin": "https://www.linkedin.com/in/heyanabelle/",
     "pdfPath": "/anabelle-handdoek-resume.pdf",
-    "summary": "Software architect with 20 years of web engineering experience, specializing in front-end architecture, accessibility, and secure delivery. At Razorfish, I define standards across delivery teams and guide how those teams use AI. Previously, I founded and led 8manos for twelve years, delivering platforms for cultural institutions, journalism organizations, and public-sector clients.",
+    "summary": "Software architect with 20 years of web engineering experience, specializing in front-end architecture, accessibility, and secure delivery. At Razorfish, I promote front-end engineering practices and share practical approaches to AI-assisted development. Previously, I founded and led 8manos for twelve years, delivering platforms for cultural institutions, journalism organizations, and public-sector clients.",
     "currentFocus": "I build workflows where coding agents carry out bounded tasks and people review the results. My work combines hands-on engineering, technical direction, and knowledge sharing.",
     "languages": ["Spanish (Native)", "English (C1)", "French (A2)"]
   },
@@ -58,10 +58,10 @@
       "company": "Publicis Groupe · Razorfish",
       "role": "Experience Technology Architect",
       "period": "Jul 2025 – Present",
-      "note": "Front-end architecture, delivery standards, and AI-assisted engineering.",
+      "note": "Front-end architecture, in-house knowledge sharing, and AI-assisted engineering.",
       "bullets": [
-        "Define architecture standards used across multiple delivery teams.",
-        "Guide AI tooling and workflows in the teams I work with; lead knowledge-sharing groups and interview group leaders to share their experience.",
+        "Promote front-end architecture and engineering practices through in-house knowledge sharing.",
+        "Promote practical AI tooling and workflows in-house; lead knowledge-sharing groups and interview group leaders to share their experience.",
         "Apply coding-agent orchestration to client delivery, combining unit tests and Cypress end-to-end checks with internal manual accessibility review."
       ]
     },
