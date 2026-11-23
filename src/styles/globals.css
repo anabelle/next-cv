@@ -7,12 +7,9 @@
   --faint: #6f6c66;
   --rule: rgba(23, 23, 26, 0.16);
   --rule-strong: rgba(23, 23, 26, 0.75);
-  --accent: #3b2fd9;
+  --accent: #42614b;
   --accent-ink: #fff;
-  --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
-    sans-serif;
-  --font-serif: 'Instrument Serif', ui-serif, Georgia, 'Times New Roman', serif;
-  --font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --font-serif: Georgia, 'Times New Roman', serif;
   --max: 1120px;
   --gutter: clamp(20px, 4vw, 40px);
 }
@@ -26,7 +23,7 @@
     --faint: #aaa79f;
     --rule: rgba(237, 236, 232, 0.18);
     --rule-strong: rgba(237, 236, 232, 0.7);
-    --accent: #b1a9ff;
+    --accent: #b6cbaa;
     --accent-ink: #111110;
   }
 }
@@ -44,7 +41,7 @@ html {
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font-sans);
+  font-family: var(--font-serif);
   font-size: 1rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -125,7 +122,6 @@ em {
 .topbar ul {
   display: flex;
   gap: 20px;
-  font-family: var(--font-mono);
   font-size: 0.8125rem;
   color: var(--muted);
 }
@@ -140,7 +136,6 @@ em {
 }
 .topbar__resume {
   gap: 8px;
-  font-family: var(--font-mono);
   font-size: 0.8125rem;
   padding: 0 8px;
   border-left: 1px solid var(--rule);
@@ -159,7 +154,9 @@ em {
   padding-top: clamp(40px, 6vw, 72px);
 }
 .eyebrow {
-  font-family: var(--font-mono);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
   font-size: 0.8125rem;
   color: var(--muted);
   margin-bottom: 16px;
@@ -171,10 +168,6 @@ em {
   line-height: 1.03;
   letter-spacing: -0.035em;
   text-wrap: balance;
-}
-.title em,
-.contact__title em {
-  color: var(--accent);
 }
 .hero__specialization {
   margin-top: 20px;
@@ -233,7 +226,6 @@ em {
   color: var(--accent-ink);
 }
 .button__detail {
-  font-family: var(--font-mono);
   font-size: 0.75rem;
 }
 .button--ghost {
@@ -257,10 +249,8 @@ em {
   font-size: 0.9375rem;
 }
 .facts dt,
-.section__index,
 .role__period,
 .tag-list li {
-  font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--faint);
 }
@@ -379,6 +369,11 @@ em {
   font-size: 0.9375rem;
   color: var(--muted);
 }
+.inline-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
 .row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) 20px;
@@ -430,7 +425,7 @@ a.row:hover .row__arrow {
   color: var(--accent);
 }
 .engineering-project h3 span {
-  font-family: var(--font-sans);
+  font-family: var(--font-serif);
   font-size: 1rem;
   color: var(--faint);
 }
@@ -444,7 +439,6 @@ a.row:hover .row__arrow {
 }
 .project__reasoning dt {
   font-size: 0.8125rem;
-  font-family: var(--font-mono);
   color: var(--faint);
   margin-bottom: 4px;
 }
@@ -471,7 +465,6 @@ a.row:hover .row__arrow {
 .experiments > h3 {
   font-weight: 500;
   font-size: 0.8125rem;
-  font-family: var(--font-mono);
   color: var(--faint);
   margin-bottom: 12px;
 }
@@ -565,7 +558,6 @@ a.row:hover .row__arrow {
   flex-wrap: wrap;
   gap: 0 24px;
   margin-top: 4px;
-  font-family: var(--font-mono);
   font-size: 0.8125rem;
   color: var(--muted);
 }
@@ -586,7 +578,6 @@ a.row:hover .row__arrow {
   justify-content: space-between;
   gap: 12px;
   color: var(--faint);
-  font-family: var(--font-mono);
   font-size: 0.75rem;
 }
 .footer__name {

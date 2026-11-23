@@ -44,7 +44,7 @@ const HomePage = () => {
       <main className="page" id="content">
         <header className="hero">
           <h1 className="title">
-            Anabelle <em>Handdoek</em>
+            Anabelle Handdoek
           </h1>
           <p className="home-sub">Software architect. Builder of small and large things on the web since 2004.</p>
         </header>

@@ -12,18 +12,14 @@ const nav = [
 
 type SectionProps = {
   id: string;
-  index: string;
   title: string;
   intro?: string;
   children: ReactNode;
 };
 
-const Section = ({ id, index, title, intro, children }: SectionProps) => (
+const Section = ({ id, title, intro, children }: SectionProps) => (
   <section id={id} className="section" aria-labelledby={`${id}-title`}>
     <div className="section__header">
-      <span className="section__index" aria-hidden="true">
-        {index}
-      </span>
       <h2 id={`${id}-title`}>{title}</h2>
       {intro && <p className="section__intro">{intro}</p>}
     </div>
@@ -97,11 +93,12 @@ const IndexPage = ({ pdfHref }: PageProps) => (
 
     <div className="page cv-page" id="top">
       <header className="hero">
-        <p className="eyebrow">
-          {profile.title} · {profile.location}
-        </p>
+        <ul className="eyebrow" aria-label="Professional profile">
+          <li>{profile.title}</li>
+          <li>{profile.location}</li>
+        </ul>
         <h1 className="title">
-          Anabelle <em>Handdoek</em>
+          Anabelle Handdoek
         </h1>
         <p className="hero__specialization">{profile.specialization}</p>
         <div className="hero__grid">
@@ -111,7 +108,7 @@ const IndexPage = ({ pdfHref }: PageProps) => (
             <div className="hero__actions">
               <a className="button" href={pdfHref} download>
                 Download CV{' '}
-                <span className="button__detail">PDF · 2 pages</span>
+                <span className="button__detail">PDF, 2 pages</span>
                 <span aria-hidden="true">↓</span>
               </a>
               <a
@@ -155,9 +152,10 @@ const IndexPage = ({ pdfHref }: PageProps) => (
                 <dd>
                   <a href={`mailto:${profile.email}`}>{profile.email}</a>
                   <br />
-                  <a href={profile.github}>GitHub</a>
-                  <span aria-hidden="true"> · </span>
-                  <a href={profile.linkedin}>LinkedIn</a>
+                  <ul className="inline-list">
+                    <li><a href={profile.github}>GitHub</a></li>
+                    <li><a href={profile.linkedin}>LinkedIn</a></li>
+                  </ul>
                 </dd>
               </div>
             </dl>
@@ -168,9 +166,8 @@ const IndexPage = ({ pdfHref }: PageProps) => (
       <main id="content" className="content">
         <Section
           id="experience"
-          index="01"
           title="Experience"
-          intro="Architecture and delivery, from an independent studio to global teams."
+          intro="My architecture and delivery work spans an independent studio and global teams."
         >
           <ol className="timeline">
             {cv.experience.map((item) => (
@@ -193,15 +190,18 @@ const IndexPage = ({ pdfHref }: PageProps) => (
 
         <Section
           id="expertise"
-          index="02"
           title="Technical focus"
-          intro="The tools and practices behind the work."
+          intro="These are the tools and practices I use in my work."
         >
           <dl className="skill-groups">
             {cv.skills.map((group) => (
               <div key={group.label}>
                 <dt>{group.label}</dt>
-                <dd>{group.items.join(' · ')}</dd>
+                <dd>
+                  <ul className="inline-list">
+                    {group.items.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                </dd>
               </div>
             ))}
           </dl>
@@ -209,9 +209,8 @@ const IndexPage = ({ pdfHref }: PageProps) => (
 
         <Section
           id="work"
-          index="03"
           title="Selected work"
-          intro="Cultural archives, journalism, and public-facing platforms."
+          intro="My selected work includes cultural archives, journalism, and public-facing platforms."
         >
           <ul className="rows work-list">
             {cv.selectedWork.map((item, index) => (
@@ -237,9 +236,8 @@ const IndexPage = ({ pdfHref }: PageProps) => (
 
         <Section
           id="projects"
-          index="04"
           title="Independent engineering"
-          intro="Public projects exploring agent workflows and decentralized systems."
+          intro="In these public projects, I explore agent workflows and decentralized systems."
         >
           <div className="engineering-projects">
             {cv.projects.map((project) => (
@@ -307,9 +305,8 @@ const IndexPage = ({ pdfHref }: PageProps) => (
 
         <Section
           id="recognition"
-          index="05"
           title="Project recognition"
-          intro="Recognition of the work and the teams behind it."
+          intro="These projects received recognition for the work of the teams involved."
         >
           <ul className="recognition-list">
             {cv.recognition.map((item) => (
@@ -329,13 +326,10 @@ const IndexPage = ({ pdfHref }: PageProps) => (
           className="contact"
           aria-labelledby="contact-title"
         >
-          <span className="section__index" aria-hidden="true">
-            06
-          </span>
           <h2 id="contact-title" className="contact__title">
             Let&apos;s build
             <br />
-            <em>something solid.</em>
+            something solid.
           </h2>
           <p className="contact__intro">
             Web architecture, accessible interfaces, and engineering workflows
