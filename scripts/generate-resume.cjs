@@ -27,15 +27,15 @@ const styles = StyleSheet.create({
   contact: { fontSize: 10.5, lineHeight: 1.35, color: '#515151', marginBottom: 2 },
   link: { color: '#303030', textDecoration: 'none' },
   intro: { fontSize: 12, lineHeight: 1.32, marginTop: 12, marginBottom: 9 },
-  section: { fontSize: 10.5, fontFamily: 'Helvetica-Bold', letterSpacing: 1.3, color: '#555555', borderTopWidth: 0.65, borderTopColor: '#a5a5a5', paddingTop: 8, marginTop: 12, marginBottom: 8 },
+  section: { fontSize: 10.5, fontFamily: 'Helvetica-Bold', letterSpacing: 1.3, color: '#555555', borderTopWidth: 0.65, borderTopColor: '#a5a5a5', paddingTop: 7, marginTop: 10, marginBottom: 7 },
   skill: { fontSize: 12, lineHeight: 1.28, marginBottom: 4 },
   bold: { fontFamily: 'Helvetica-Bold' },
   company: { fontSize: 12, fontFamily: 'Helvetica-Bold', marginBottom: 4 },
   role: { fontSize: 12.5, fontFamily: 'Helvetica-Bold', lineHeight: 1.2, marginBottom: 2 },
   meta: { fontSize: 10.5, lineHeight: 1.25, color: '#5a5a5a', marginBottom: 5 },
-  job: { marginBottom: 10 },
+  job: { marginBottom: 8 },
   paragraph: { fontSize: 12, lineHeight: 1.28, marginBottom: 4 },
-  project: { marginBottom: 9 },
+  project: { marginBottom: 7 },
   smallLink: { fontSize: 10.5, lineHeight: 1.3, marginTop: 1, color: '#515151' },
   recognition: { fontSize: 12, lineHeight: 1.28 },
   runningName: { fontSize: 10.5, color: '#686868', marginBottom: 2 },
@@ -76,7 +76,7 @@ function makeDocument(data) {
     if (!result) throw new Error(`Missing experience: ${id}`);
     return result;
   };
-  if (data.projects.length !== 2) throw new Error('This two-page layout expects exactly two selected projects.');
+  if (data.projects.length !== 3) throw new Error('This two-page layout expects exactly three selected projects.');
   // A fixed metadata epoch makes builds independent of the wall clock.
   const epoch = Number(process.env.SOURCE_DATE_EPOCH || 946684800);
   if (!Number.isFinite(epoch)) throw new Error('SOURCE_DATE_EPOCH must be seconds since the Unix epoch.');
@@ -111,17 +111,17 @@ function makeDocument(data) {
     h(Text, { style: styles.runningName }, p.name),
     section('EXPERIENCE / CONTINUED'),
     job(get('8manos')),
+    // Recognition sits under the studio that earned it; a separate section
+    // would push the two-page layout onto a third page.
+    ...data.recognition.map((entry) => h(View, { key: entry.title, wrap: false, style: styles.job },
+      h(Text, { style: styles.recognition }, cerosetenta ? link(entry.title, cerosetenta.href) : entry.title),
+      h(Text, { style: styles.paragraph }, entry.detail, entry.source ? ' ' : '', entry.source ? link('Project credits', entry.source) : ''),
+    )),
     job(get('la-gente-del-comun'), { note: true }),
     job(get('la-capsula')),
     portfolio && h(Text, { style: styles.smallLink }, link('Selected studio work · 8manos portfolio', portfolio.href)),
     section('SELECTED AGENTIC & OPEN-SOURCE PROJECTS'),
     ...data.projects.map(project),
-    data.recognition.length > 0 && section('PROJECT RECOGNITION'),
-    ...data.recognition.map((entry) => h(View, { key: entry.title, wrap: false },
-      h(Text, { style: styles.recognition }, cerosetenta ? link(entry.title, cerosetenta.href) : entry.title),
-      h(Text, { style: styles.paragraph }, entry.detail),
-      entry.source && h(Text, { style: styles.smallLink }, link('Project credits', entry.source)),
-    )),
     footer(2),
   ));
 }
