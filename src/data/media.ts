@@ -1,6 +1,14 @@
 // Screenshots of the live public sites, keyed by the href in cv.json.
 // Kept apart from cv.json so the PDF fingerprint only changes with facts.
 export const media: Record<string, { src: string; alt: string }> = {
+  'https://bapp.com.co': {
+    src: '/images/work/bapp.webp',
+    alt: 'Biblioteca Abierta del Proceso de Paz home page with its timeline rail and search',
+  },
+  'https://trecho.heyanabelle.com': {
+    src: '/images/work/trecho.webp',
+    alt: 'Trecho website with an illustrated street and a 420 of 2,000 steps counter',
+  },
   'https://cerosetenta.uniandes.edu.co': {
     src: '/images/work/cerosetenta.webp',
     alt: 'Cerosetenta home page with illustrated feature stories',

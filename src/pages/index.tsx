@@ -255,6 +255,11 @@ const IndexPage = ({ pdfHref, now }: PageProps) => (
                 {!item.contribution.startsWith('Selected') && (
                   <p className="work__contribution">{item.contribution}</p>
                 )}
+                {'press' in item && item.press && (
+                  <p className="work__press">
+                    <a href={item.press.href}>{item.press.label}</a>
+                  </p>
+                )}
               </li>
             ))}
           </ul>

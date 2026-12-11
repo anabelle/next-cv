@@ -71,7 +71,7 @@ def main():
     for skill in data["skills"]:
         require(normalize(f'{skill["label"]}: ' + " · ".join(skill["items"])) in pages[0], f"Skill row missing: {skill['label']}")
     require(normalize(" · ".join(data["profile"]["languages"])) in pages[0], "Languages missing")
-    require(len(data["projects"]) == 2, "Expected two selected projects in shared JSON")
+    require(len(data["projects"]) == 3, "Expected three selected projects in shared JSON")
     for project in data["projects"]:
         for key in ["title", "description", "decision"]:
             require(normalize(project[key]) in pages[1], f"Project {key} missing: {project['title']}")

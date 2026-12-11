@@ -62,7 +62,7 @@ test('public profile avoids street addresses and infrastructure details', () => 
 
 test('selected work and project evidence have valid HTTPS destinations', () => {
   assert.equal(cv.selectedWork.length, 5);
-  assert.equal(cv.projects.length, 2);
+  assert.equal(cv.projects.length, 3);
   for (const item of [
     ...cv.selectedWork,
     ...cv.projects,

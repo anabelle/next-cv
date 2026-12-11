@@ -123,7 +123,11 @@
       "title": "Biblioteca Abierta del Proceso de Paz",
       "href": "https://bapp.com.co",
       "description": "An open archive of Colombia's peace process.",
-      "contribution": "Full-stack technical lead through La Gente del Común."
+      "contribution": "Full-stack technical lead through La Gente del Común.",
+      "press": {
+        "label": "Presented by Harvard's Program on Negotiation",
+        "href": "https://www.pon.harvard.edu/faculty-and-research/colombia-negotiation-initiative-and-peace-process-open-library/"
+      }
     },
     {
       "title": "Cerosetenta",
@@ -151,6 +155,15 @@
     }
   ],
   "projects": [
+    {
+      "title": "Trecho",
+      "href": "https://trecho.heyanabelle.com",
+      "repo": "https://github.com/anabelle/trecho-app",
+      "description": "An Android app that pauses chosen apps until a short daily walk, built with coding agents.",
+      "decision": "No internet permission, so step and app-usage data never leave the phone.",
+      "evidence": "Website, signed APK, and GPL-3 source repository.",
+      "tags": ["Kotlin", "Jetpack Compose", "Android", "13 languages"]
+    },
     {
       "title": "Pixel Survivor",
       "href": "https://pixel.xx.kg",
