@@ -241,16 +241,27 @@ const IndexPage = ({ pdfHref, now }: PageProps) => (
           <ul className="work-grid">
             {cv.selectedWork.map((item) => (
               <li key={item.href} className={media[item.href] ? 'work' : 'work work--text'}>
-                <a href={item.href} className="work__link">
-                  {media[item.href] ? (
+                {(() => {
+                  const cover = media[item.href] ? (
                     <Shot href={item.href} sizes="(max-width: 700px) 100vw, 520px" />
                   ) : (
                     <span className="work__cover" aria-hidden="true">
                       {item.description}
                     </span>
-                  )}
-                  <h3>{item.title}</h3>
-                </a>
+                  );
+                  // Unlinked: the live site has an expired TLS certificate.
+                  return 'linked' in item && item.linked === false ? (
+                    <div className="work__link work__link--static">
+                      {cover}
+                      <h3>{item.title}</h3>
+                    </div>
+                  ) : (
+                    <a href={item.href} className="work__link">
+                      {cover}
+                      <h3>{item.title}</h3>
+                    </a>
+                  );
+                })()}
                 {media[item.href] && <p>{item.description}</p>}
                 {!item.contribution.startsWith('Selected') && (
                   <p className="work__contribution">{item.contribution}</p>

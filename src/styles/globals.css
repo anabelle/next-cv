@@ -355,7 +355,10 @@ ol {
   border: 1px solid var(--shot-border);
   transition: transform 0.2s ease;
 }
-.work__link:hover .shot,
+.work__link--static h3 {
+  text-decoration: none;
+}
+a.work__link:hover .shot,
 .project__shot:hover .shot {
   transform: translateY(-3px);
 }
