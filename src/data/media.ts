@@ -17,9 +17,9 @@ export const media: Record<string, { src: string; alt: string }> = {
     src: '/images/work/45sna.webp',
     alt: '45SNA home page with colour-blocked artist columns',
   },
-  'https://consonante.org': {
-    src: '/images/work/consonante.webp',
-    alt: 'Consonante home page with local news stories',
+  'https://elorigendelanoche.unal.edu.co': {
+    src: '/images/work/origen.webp',
+    alt: 'El origen de la noche: a harpy eagle against a starry Amazon night sky',
   },
   'https://volcanicas.com': {
     src: '/images/work/volcanicas.webp',
