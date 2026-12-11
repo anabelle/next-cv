@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
 import Head from 'next/head';
 import cv from '../data/cv.json';
+import { media } from '../data/media';
 
 const { profile } = cv;
 const nav = [
@@ -10,24 +10,40 @@ const nav = [
   { label: 'Contact', href: '#contact' },
 ];
 
-type SectionProps = {
-  id: string;
-  title: string;
-  intro?: string;
-  children: ReactNode;
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const toYear = (stamp: string, now: number) => {
+  if (stamp === 'Present') return now;
+  const [month, year] = stamp.split(' ');
+  return Number(year) + MONTHS.indexOf(month) / 12;
 };
 
-const Section = ({ id, title, intro, children }: SectionProps) => (
-  <section id={id} className="section" aria-labelledby={`${id}-title`}>
-    <div className="section__header">
-      <h2 id={`${id}-title`}>{title}</h2>
-      {intro && <p className="section__intro">{intro}</p>}
-    </div>
-    <div className="section__body">{children}</div>
-  </section>
-);
+type Segment = { id: string; from: number; to: number; role: string };
 
-type PageProps = { pdfHref: string };
+// The career strip groups roles by employer so concurrent work
+// (8manos alongside La Gente del Común) reads as overlap, not as a gap.
+const buildCareer = (now: number) => {
+  const rows = new Map<string, Segment[]>();
+  for (const role of cv.experience) {
+    const name = role.company
+      .replace(/^.*· /, '')
+      .replace(/ (S\.A\.S|Ltda\.)$/, '');
+    const [start, end] = role.period.split(' – ');
+    rows.set(name, [
+      ...(rows.get(name) ?? []),
+      { id: role.id, from: toYear(start, now), to: toYear(end, now), role: role.role },
+    ]);
+  }
+  return Array.from(rows.entries())
+    .map(([name, segments]) => ({
+      name,
+      segments: segments.sort((a, b) => a.from - b.from),
+      from: Math.min(...segments.map((s) => s.from)),
+      to: Math.max(...segments.map((s) => s.to)),
+    }))
+    .sort((a, b) => a.from - b.from);
+};
+
+type PageProps = { pdfHref: string; now: number };
 
 export const getStaticProps = async () => {
   const { createHash } = await import('node:crypto');
@@ -35,38 +51,100 @@ export const getStaticProps = async () => {
     .update(JSON.stringify(cv))
     .digest('hex')
     .slice(0, 12);
-  return { props: { pdfHref: `${profile.pdfPath}?v=${revision}` } };
+  const date = new Date();
+  const now = date.getUTCFullYear() + date.getUTCMonth() / 12;
+  return { props: { pdfHref: `${profile.pdfPath}?v=${revision}`, now } };
 };
 
-const IndexPage = ({ pdfHref }: PageProps) => (
+const Shot = ({ href, sizes }: { href: string; sizes: string }) => {
+  const shot = media[href];
+  if (!shot) return null;
+  return (
+    // Static export without an image service: plain, pre-sized WebP files.
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      className="shot"
+      src={shot.src}
+      alt={shot.alt}
+      width={1200}
+      height={750}
+      sizes={sizes}
+      loading="lazy"
+      decoding="async"
+    />
+  );
+};
+
+const Career = ({ now }: { now: number }) => {
+  const rows = buildCareer(now);
+  const first = Math.floor(rows[0].from);
+  const last = Math.ceil(now);
+  const pos = (year: number) => ((year - first) / (last - first)) * 100;
+  const ticks: number[] = [];
+  for (let year = first; year < last; year += 5) ticks.push(year);
+  return (
+    <figure className="career" aria-labelledby="career-caption">
+      <figcaption id="career-caption" className="career__caption">
+        {first}–today
+      </figcaption>
+      <ol
+        className="career__rows"
+        style={{ ['--years' as string]: last - first }}
+      >
+        {rows.map((row) => (
+          <li key={row.name} className="career__row">
+            <span className="career__label">
+              <span className="career__name">{row.name}</span>
+              <span className="career__years">
+                {Math.floor(row.from)}–
+                {row.to >= now ? 'now' : Math.floor(row.to)}
+              </span>
+            </span>
+            <span className="career__track">
+              {row.segments.map((segment) => (
+                <a
+                  key={segment.id}
+                  className="career__bar"
+                  href={`#${segment.id}`}
+                  style={{
+                    left: `${pos(segment.from)}%`,
+                    width: `${pos(segment.to) - pos(segment.from)}%`,
+                  }}
+                >
+                  <span className="sr-only">{segment.role}</span>
+                </a>
+              ))}
+            </span>
+          </li>
+        ))}
+      </ol>
+      <div className="career__axis" aria-hidden="true">
+        {ticks.map((year) => (
+          <span key={year} style={{ left: `${pos(year)}%` }}>
+            {year}
+          </span>
+        ))}
+      </div>
+    </figure>
+  );
+};
+
+const IndexPage = ({ pdfHref, now }: PageProps) => (
   <>
     <Head>
-      <title>
-        {profile.name} · {profile.title}
-      </title>
+      <title>{`${profile.name}, ${profile.title}`}</title>
       <meta
         name="description"
         content="Software architect specializing in front-end platforms, accessibility, and agentic engineering. At Razorfish; previously founder of 8manos. Work, experience, and downloadable CV."
       />
       <meta name="author" content={profile.name} />
       <link rel="canonical" href={`${profile.website}/`} />
-      <meta
-        property="og:title"
-        content={`${profile.name} · ${profile.title}`}
-      />
+      <meta property="og:title" content={`${profile.name}, ${profile.title}`} />
       <meta property="og:description" content={profile.specialization} />
       <meta property="og:url" content={`${profile.website}/`} />
       <meta property="og:type" content="profile" />
-      <meta
-        name="theme-color"
-        content="#f5f3ee"
-        media="(prefers-color-scheme: light)"
-      />
-      <meta
-        name="theme-color"
-        content="#111110"
-        media="(prefers-color-scheme: dark)"
-      />
+      <meta name="theme-color" content="#fbfbf8" media="(prefers-color-scheme: light)" />
+      <meta name="theme-color" content="#121311" media="(prefers-color-scheme: dark)" />
     </Head>
 
     <a className="skip-link" href="#content">
@@ -84,94 +162,48 @@ const IndexPage = ({ pdfHref }: PageProps) => (
             </li>
           ))}
         </ul>
-        <a className="topbar__resume" href={pdfHref}>
-          CV <span aria-hidden="true">↓</span>
-          <span className="sr-only"> (PDF, two pages)</span>
+        <a className="topbar__resume" href={pdfHref} download>
+          CV (PDF)
         </a>
       </div>
     </nav>
 
     <div className="page cv-page" id="top">
       <header className="hero">
-        <ul className="eyebrow" aria-label="Professional profile">
-          <li>{profile.title}</li>
-          <li>{profile.location}</li>
-        </ul>
-        <h1 className="title">
-          Anabelle Handdoek
-        </h1>
-        <p className="hero__specialization">{profile.specialization}</p>
-        <div className="hero__grid">
-          <div className="hero__intro">
-            <p className="lead">{profile.summary}</p>
-            <p className="hero__focus">{profile.currentFocus}</p>
-            <div className="hero__actions">
-              <a className="button" href={pdfHref} download>
-                Download CV{' '}
-                <span className="button__detail">PDF, 2 pages</span>
-                <span aria-hidden="true">↓</span>
-              </a>
-              <a
-                className="button button--ghost"
-                href={`mailto:${profile.email}`}
-              >
-                Email me <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </div>
-          <aside className="hero__aside" aria-label="Profile details">
-            <dl className="facts">
-              <div>
-                <dt>Currently</dt>
-                <dd>
-                  Experience Technology Architect
-                  <br />
-                  Publicis Groupe · Razorfish
-                </dd>
-              </div>
-              <div>
-                <dt>Previously</dt>
-                <dd>
-                  Founder & Technical Director
-                  <br />
-                  8manos
-                </dd>
-              </div>
-              <div>
-                <dt>Languages</dt>
-                <dd>
-                  <ul>
-                    {profile.languages.map((language) => (
-                      <li key={language}>{language}</li>
-                    ))}
-                  </ul>
-                </dd>
-              </div>
-              <div>
-                <dt>Contact</dt>
-                <dd>
-                  <a href={`mailto:${profile.email}`}>{profile.email}</a>
-                  <br />
-                  <ul className="inline-list">
-                    <li><a href={profile.github}>GitHub</a></li>
-                    <li><a href={profile.linkedin}>LinkedIn</a></li>
-                  </ul>
-                </dd>
-              </div>
-            </dl>
-          </aside>
+        <h1 className="title">{profile.name}</h1>
+        <p className="hero__role">
+          {profile.title} in {profile.location.replace(', Colombia', '')}:{' '}
+          {profile.specialization.replace('&', 'and').toLowerCase()}.
+        </p>
+        <div className="hero__text">
+          <p className="lead">{profile.summary}</p>
+          <p>{profile.currentFocus}</p>
         </div>
+        <ul className="hero__links">
+          <li>
+            <a href={`mailto:${profile.email}`}>{profile.email}</a>
+          </li>
+          <li>
+            <a href={pdfHref} download>
+              Download the CV (PDF)
+            </a>
+          </li>
+          <li>
+            <a href={profile.github}>GitHub</a>
+          </li>
+          <li>
+            <a href={profile.linkedin}>LinkedIn</a>
+          </li>
+        </ul>
+        <Career now={now} />
       </header>
 
       <main id="content" className="content">
-        <Section
-          id="experience"
-          title="Experience"
-          intro="My architecture and delivery work spans an independent studio and global teams."
-        >
+        <section id="experience" className="section" aria-labelledby="experience-title">
+          <h2 id="experience-title">Experience</h2>
           <ol className="timeline">
             {cv.experience.map((item) => (
-              <li key={item.id} className="role">
+              <li key={item.id} id={item.id} className="role">
                 <span className="role__period">{item.period}</span>
                 <div className="role__body">
                   <h3>{item.role}</h3>
@@ -186,181 +218,129 @@ const IndexPage = ({ pdfHref }: PageProps) => (
               </li>
             ))}
           </ol>
-        </Section>
+        </section>
 
-        <Section
-          id="expertise"
-          title="Technical focus"
-          intro="These are the tools and practices I use in my work."
-        >
+        <section id="expertise" className="section" aria-labelledby="expertise-title">
+          <h2 id="expertise-title">Tools and practice</h2>
           <dl className="skill-groups">
             {cv.skills.map((group) => (
               <div key={group.label}>
                 <dt>{group.label}</dt>
-                <dd>
-                  <ul className="inline-list">
-                    {group.items.map((item) => <li key={item}>{item}</li>)}
-                  </ul>
-                </dd>
+                <dd>{group.items.join(', ')}</dd>
               </div>
             ))}
+            <div>
+              <dt>Languages</dt>
+              <dd>{profile.languages.join(', ')}</dd>
+            </div>
           </dl>
-        </Section>
+        </section>
 
-        <Section
-          id="work"
-          title="Selected work"
-          intro="My selected work includes cultural archives, journalism, and public-facing platforms."
-        >
-          <ul className="rows work-list">
-            {cv.selectedWork.map((item, index) => (
-              <li key={item.href}>
-                <a className="row" href={item.href}>
-                  <span className="row__title">{item.title}</span>
-                  <span className="row__desc">
-                    {item.description}
-                    {index < 2 && (
-                      <span className="work__contribution">
-                        {item.contribution}
-                      </span>
-                    )}
-                  </span>
-                  <span className="row__arrow" aria-hidden="true">
-                    ↗
-                  </span>
+        <section id="work" className="section" aria-labelledby="work-title">
+          <h2 id="work-title">Selected work</h2>
+          <ul className="work-grid">
+            {cv.selectedWork.map((item) => (
+              <li key={item.href} className={media[item.href] ? 'work' : 'work work--text'}>
+                <a href={item.href} className="work__link">
+                  {media[item.href] ? (
+                    <Shot href={item.href} sizes="(max-width: 700px) 100vw, 520px" />
+                  ) : (
+                    <span className="work__cover" aria-hidden="true">
+                      {item.description}
+                    </span>
+                  )}
+                  <h3>{item.title}</h3>
                 </a>
+                {media[item.href] && <p>{item.description}</p>}
+                {!item.contribution.startsWith('Selected') && (
+                  <p className="work__contribution">{item.contribution}</p>
+                )}
               </li>
             ))}
           </ul>
-        </Section>
+        </section>
 
-        <Section
-          id="projects"
-          title="Independent engineering"
-          intro="In these public projects, I explore agent workflows and decentralized systems."
-        >
-          <div className="engineering-projects">
+        <section id="projects" className="section" aria-labelledby="projects-title">
+          <h2 id="projects-title">Independent engineering</h2>
+          <div className="projects">
             {cv.projects.map((project) => (
-              <article key={project.title} className="engineering-project">
-                <h3>
-                  <a href={project.href}>
-                    {project.title}
-                    <span aria-hidden="true"> ↗</span>
+              <article key={project.title} className="project">
+                <a href={project.href} className="project__shot" tabIndex={-1} aria-hidden="true">
+                  <Shot href={project.href} sizes="(max-width: 700px) 100vw, 600px" />
+                </a>
+                <div className="project__text">
+                  <h3>
+                    <a href={project.href}>{project.title}</a>
+                  </h3>
+                  <p>{project.description}</p>
+                  <p className="project__decision">{project.decision}</p>
+                  <p className="project__tags">{project.tags.join(', ')}</p>
+                  <a className="project__source" href={project.repo}>
+                    Source code<span className="sr-only"> for {project.title}</span>
                   </a>
-                </h3>
-                <p>{project.description}</p>
-                <dl className="project__reasoning">
-                  <div>
-                    <dt>Engineering focus</dt>
-                    <dd>{project.decision}</dd>
-                  </div>
-                  <div>
-                    <dt>Explore</dt>
-                    <dd>
-                      {project.evidence}{' '}
-                      <a href={project.repo}>
-                        Read the source
-                        <span className="sr-only">
-                          {' '}
-                          for {project.title}
-                        </span>{' '}
-                        <span aria-hidden="true">↗</span>
-                      </a>
-                    </dd>
-                  </div>
-                </dl>
-                <ul
-                  className="tag-list"
-                  aria-label={`${project.title} technologies`}
-                >
-                  {project.tags.map((tag) => (
-                    <li key={tag}>{tag}</li>
-                  ))}
-                </ul>
+                </div>
               </article>
             ))}
           </div>
-          <div className="experiments">
-            <h3>Smaller experiments</h3>
-            <ul>
-              {cv.experiments.map((project) => (
-                <li key={project.title}>
-                  <a href={project.href}>
-                    {project.title} <span aria-hidden="true">↗</span>
-                  </a>
-                  <p>
-                    {project.description}{' '}
-                    <span className="experiment__tech">
-                      {project.tags.join(' / ')}
-                    </span>
-                  </p>
-                  <a className="experiment__source" href={project.repo}>
-                    Source<span className="sr-only"> for {project.title}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Section>
-
-        <Section
-          id="recognition"
-          title="Project recognition"
-          intro="These projects received recognition for the work of the teams involved."
-        >
-          <ul className="recognition-list">
-            {cv.recognition.map((item) => (
-              <li key={item.title}>
-                <h3>{item.title}</h3>
-                <p>{item.detail}</p>
-                <a className="recognition__source" href={item.source}>
-                  Project credits <span aria-hidden="true">↗</span>
+          <h3 className="experiments__title">Smaller experiments</h3>
+          <ul className="experiments">
+            {cv.experiments.map((project) => (
+              <li key={project.title}>
+                <a href={project.href} className="work__link">
+                  <Shot href={project.href} sizes="(max-width: 700px) 50vw, 520px" />
+                  <span className="experiment__name">{project.title}</span>
                 </a>
-              </li>
-            ))}
-          </ul>
-        </Section>
-
-        <section
-          id="contact"
-          className="contact"
-          aria-labelledby="contact-title"
-        >
-          <h2 id="contact-title" className="contact__title">
-            Let&apos;s build
-            <br />
-            something solid.
-          </h2>
-          <p className="contact__intro">
-            Web architecture, accessible interfaces, and engineering workflows
-            with agents.
-          </p>
-          <a className="contact__email" href={`mailto:${profile.email}`}>
-            {profile.email}
-          </a>
-          <ul className="links">
-            <li>
-              <a href={pdfHref} download>
-                Download CV (PDF) <span aria-hidden="true">↓</span>
-              </a>
-            </li>
-            {cv.links.map((link) => (
-              <li key={link.href}>
-                <a href={link.href}>
-                  {link.label}
-                  <span aria-hidden="true"> ↗</span>
+                <p>
+                  {project.description} {project.tags.join(', ')}.
+                </p>
+                <a className="project__source" href={project.repo}>
+                  Source code<span className="sr-only"> for {project.title}</span>
                 </a>
               </li>
             ))}
           </ul>
         </section>
+
+        <section id="recognition" className="section" aria-labelledby="recognition-title">
+          <h2 id="recognition-title">Recognition</h2>
+          <ul className="recognition-list">
+            {cv.recognition.map((item) => (
+              <li key={item.title}>
+                <h3>{item.title}</h3>
+                <p>
+                  {item.detail} <a href={item.source}>Project credits</a>
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="contact" className="section contact" aria-labelledby="contact-title">
+          <h2 id="contact-title">Contact</h2>
+          <div>
+            <a className="contact__email" href={`mailto:${profile.email}`}>
+              {profile.email}
+            </a>
+            <ul className="links">
+              <li>
+                <a href={pdfHref} download>
+                  CV (PDF)
+                </a>
+              </li>
+              {cv.links.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href}>{link.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
       </main>
       <footer className="footer">
-        <div>
-          <span className="footer__name">{profile.name}</span>
-          <span>{profile.title}</span>
-        </div>
-        <span>© {new Date().getFullYear()}</span>
+        <p>
+          Set in Atkinson Hyperlegible, a typeface the Braille Institute designed
+          for low-vision readers.
+        </p>
       </footer>
     </div>
   </>
